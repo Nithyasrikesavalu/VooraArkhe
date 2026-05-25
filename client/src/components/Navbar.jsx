@@ -19,7 +19,6 @@ const Navbar = () => {
   useEffect(() => {
     setIsMobileMenuOpen(false);
   }, [location.pathname]);
-
   const navLinks = [
     { name: 'Home',      path: '/' },
     { name: 'About',     path: '/about' },
@@ -38,7 +37,7 @@ const Navbar = () => {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         isScrolled
-          ? 'py-3 glass-panel shadow-lg shadow-[#7C4DFF]/5 border-b border-white/40'
+          ? 'py-3 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md shadow-lg shadow-black/5 border-b border-slate-200 dark:border-slate-800'
           : 'py-5 bg-transparent border-b border-transparent'
       }`}
     >
@@ -64,7 +63,7 @@ const Navbar = () => {
               key={link.name}
               to={link.path}
               className={({ isActive }) =>
-                `relative px-4 py-2 text-sm font-medium tracking-wide rounded-xl transition-all duration-300 ${
+                `relative px-4 py-2 text-sm font-bold tracking-wide rounded-xl transition-all duration-300 ${
                   isActive
                     ? 'text-[#7C4DFF]'
                     : 'text-slate-600 hover:text-[#7C4DFF] hover:bg-[#7C4DFF]/5'

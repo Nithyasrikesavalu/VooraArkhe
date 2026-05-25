@@ -13,6 +13,7 @@ import { projectsData } from '../projectsData';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/effect-fade';
+import PortfolioSection from '../components/PortfolioSection';
 
 const Home = () => {
   const [upcomingProjects, setUpcomingProjects] = useState([]);
@@ -61,7 +62,7 @@ const Home = () => {
       // Filter upcoming projects
       const upcoming = projectsData.filter(p => p.status === 'Upcoming').slice(0, 3);
       setUpcomingProjects(upcoming);
-      
+
       // Set Azure Palm Villa as completed featured project if it exists
       const azure = projectsData.find(p => p.name === 'Azure Palm Villa') || projectsData.find(p => p.status === 'Completed');
       setCompletedProject(azure);
@@ -71,6 +72,13 @@ const Home = () => {
       setLoading(false);
     }
   }, []);
+
+  // Features data
+  const features = [
+    { id: 1, icon: <FiCpu />, title: "Premium Quality", desc: "High-end materials and craftsmanship." },
+    { id: 2, icon: <FiShield />, title: "Secure Design", desc: "Safety-focused architecture." },
+    { id: 3, icon: <FiAward />, title: "Award Winning", desc: "Recognition for excellence." },
+  ];
 
   // Scroll-to-top effect
   useEffect(() => {
@@ -110,13 +118,13 @@ const Home = () => {
             <div className="flex flex-wrap gap-4 pt-4">
               <Link
                 to="/contact"
-                className="px-8 py-4 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold tracking-wide shadow-lg hover:shadow-primary/25 transition-all duration-300 hover:-translate-y-1"
+                className="px-8 py-4 rounded-full bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-bold tracking-wide shadow-lg hover:shadow-indigo-500/40 transition-all duration-300 hover:-translate-y-1"
               >
                 Get Free Consultation
               </Link>
               <Link
                 to="/projects"
-                className="px-8 py-4 rounded-full glass-panel hover:bg-lavender-light dark:hover:bg-primary-dark/20 text-slate-800 dark:text-white font-semibold tracking-wide transition-all duration-300 hover:-translate-y-1"
+                className="px-8 py-4 rounded-full border-2 border-indigo-600/30 hover:border-indigo-600 dark:border-violet-500/30 dark:hover:border-violet-500 hover:bg-indigo-50 dark:hover:bg-violet-900/20 text-slate-800 dark:text-white font-semibold tracking-wide transition-all duration-300 hover:-translate-y-1"
               >
                 View Projects
               </Link>
@@ -208,7 +216,7 @@ const Home = () => {
                       className="w-full h-full object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
-                    
+
                     {/* Index Badge */}
                     <div className="absolute top-6 right-6 hero-slide-badge z-20">
                       <span className="px-3.5 py-1.5 rounded-full text-xs font-serif font-extrabold bg-white/20 dark:bg-slate-900/40 text-white border border-white/25 backdrop-blur-md shadow-lg">
@@ -251,73 +259,91 @@ const Home = () => {
       </section>
 
       {/* 2. ABOUT SECTION */}
-      <section className="py-24 bg-white dark:bg-dark-card transition-colors duration-500">
-        <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
-          {/* Left Feature Grid */}
-          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-6 order-2 lg:order-1">
-            {[
-              {
-                icon: <FiShield size={26} />,
-                title: 'Premium Materials',
-                desc: 'Locally sourced custom timbers, Calacatta granite, and certified structural steel.',
-              },
-              {
-                icon: <FiAward size={26} />,
-                title: 'Expert Engineers',
-                desc: 'Highly trained professionals executing strict architectural blueprints.',
-              },
-              {
-                icon: <FiCpu size={26} />,
-                title: 'Sustainable Build',
-                desc: 'Integrated rainwater filters, solar panel systems, and carbon insulation.',
-              },
-              {
-                icon: <FiTrendingUp size={26} />,
-                title: 'Timely Delivery',
-                desc: 'Rigid timeline milestones showing 98% historical on-time handovers.',
-              },
-            ].map((card, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="p-6 rounded-3xl border border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/40 hover:bg-lavender-bg/30 dark:hover:bg-slate-900 transition-all duration-300"
-              >
-                <div className="w-12 h-12 rounded-2xl bg-primary/10 dark:bg-primary/20 text-primary dark:text-secondary flex items-center justify-center mb-4">
-                  {card.icon}
-                </div>
-                <h4 className="font-bold text-base text-slate-800 dark:text-white mb-2">{card.title}</h4>
-                <p className="text-slate-500 dark:text-slate-400 text-xs leading-relaxed">{card.desc}</p>
-              </motion.div>
-            ))}
-          </div>
+      <section className="relative py-24 overflow-hidden bg-[#ECE6F7]">
+        <div className="absolute top-0 left-0 w-[300px] h-[300px] bg-purple-300/20 rounded-full blur-[120px]" />
+        <div className="absolute bottom-0 right-0 w-[350px] h-[350px] bg-violet-400/20 rounded-full blur-[140px]" />
 
-          {/* Right Text */}
-          <div className="lg:col-span-6 space-y-6 order-1 lg:order-2">
-            <span className="text-xs font-bold tracking-widest text-primary dark:text-secondary uppercase">
-              Core Legacy
-            </span>
-            <h2 className="text-4xl md:text-5xl font-bold font-serif leading-tight text-slate-900 dark:text-white">
-              Where Vision <br />
-              Meets Craft
-            </h2>
-            <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-sm md:text-base">
-              Since 2008, ARKHE has been at the forefront of premium construction and architectural design. We merge traditional craftsmanship with cutting-edge technology, creating structures that are not just buildings — but living legacies.
-            </p>
-            <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-sm">
-              Every detail, from foundational reinforcement to smart environmental integration, is monitored to provide residences that inspire and businesses that empower.
-            </p>
-            <div className="pt-2">
-              <Link
-                to="/about"
-                className="inline-flex items-center gap-2 font-semibold text-primary dark:text-secondary hover:text-primary-dark group transition-colors cursor-pointer"
-              >
-                <span>Read Our Full Story</span>
-                <FiArrowRight className="group-hover:translate-x-1.5 transition-transform" />
-              </Link>
-            </div>
+        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            {/* LEFT CONTENT */}
+            <motion.div
+              initial={{ opacity: 0, x: -40 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+            >
+              <span className="uppercase tracking-[0.15em] text-[12px] font-semibold text-black/60">
+                OUR STORY & VISION
+              </span>
+              <h2 className="mt-4 text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold leading-[1] text-[#171717] whitespace-nowrap">
+                Where Vision Meets Craft
+              </h2>
+              <p className="mt-6 text-[17px] leading-relaxed text-black/60 max-w-xl">
+                Since 2008, ARKHE has been at the forefront of premium construction
+                and architectural design. We merge traditional craftsmanship with
+                cutting-edge technology, creating structures that are not just
+                buildings — but living legacies.
+              </p>
+
+              <div className="grid sm:grid-cols-2 gap-5 mt-10">
+                {features.map((feature, idx) => (
+                  <motion.div
+                    key={idx}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: idx * 0.1 }}
+                    className="flex items-start gap-4 p-5 rounded-2xl bg-white/35 border border-white/40 backdrop-blur-xl hover:shadow-md transition-all duration-300 group cursor-pointer"
+                  >
+                    <motion.div
+                      className="w-14 h-14 rounded-2xl bg-white/50 flex items-center justify-center text-2xl group-hover:bg-[#6E49F6]/20 transition-colors"
+                      whileHover={{ scale: 1.05, rotate: 5 }}
+                    >
+                      {feature.icon}
+                    </motion.div>
+                    <div>
+                      <h4 className="font-bold text-[#171717]">{feature.title}</h4>
+                      <p className="text-sm text-black/45 mt-1">{feature.desc}</p>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
+
+            {/* RIGHT IMAGE */}
+            <motion.div
+              initial={{ opacity: 0, x: 40 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.9 }}
+              className="relative flex justify-center lg:justify-end"
+            >
+              <div className="relative">
+                <motion.img
+                  whileHover={{ scale: 1.02 }}
+                  transition={{ duration: 0.5 }}
+                  src="https://voora.co.in/wp-content/uploads/al_opt_content/IMAGE/voora.co.in/wp-content/uploads/2024/11/beckford.webp.bv.webp?bv_host=voora.co.in"
+                  alt="Luxury Villa"
+                  className="w-full max-w-[720px] rounded-[28px] object-cover shadow-[0_30px_80px_rgba(111,73,246,0.25)]"
+                />
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: 0.3, duration: 0.5 }}
+                  className="absolute -bottom-8 -left-8"
+                >
+                  <div className="w-[160px] h-[160px] rounded-[28px] bg-[#7B5CF0]/45 backdrop-blur-2xl border border-white/20 flex flex-col items-center justify-center text-center shadow-[0_20px_60px_rgba(0,0,0,0.2)]">
+                    <div className="text-3xl mb-2 text-white">⏲️</div>
+                    <h3 className="text-5xl font-bold text-white">15+</h3>
+                    <p className="mt-2 text-[11px] leading-relaxed tracking-wide text-white/80 uppercase">
+                      Years of
+                      <br />
+                      Excellence
+                    </p>
+                  </div>
+                </motion.div>
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -357,18 +383,12 @@ const Home = () => {
               key={idx}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
+              whileHover={{ y: -10, scale: 1.02 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className="glass-card rounded-[32px] overflow-hidden flex flex-col h-full group"
+              transition={{ duration: 0.4, delay: idx * 0.1 }}
+              className="glass-card rounded-[32px] overflow-hidden flex flex-col h-full group hover:shadow-2xl hover:shadow-primary/10 transition-all duration-300 cursor-pointer"
             >
-              <div className="relative aspect-[4/3] overflow-hidden">
-                <img
-                  src={service.image}
-                  alt={service.title}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                />
-              </div>
-              <div className="p-6 flex-grow flex flex-col justify-between">
+              <div className="p-8 md:p-10 flex-grow flex flex-col justify-between h-full bg-white/40 dark:bg-slate-800/40 backdrop-blur-sm border border-white/50 dark:border-slate-700/50 hover:bg-white/60 dark:hover:bg-slate-800/60 transition-colors">
                 <div className="space-y-2">
                   <h3 className="font-bold font-serif text-lg text-slate-800 dark:text-white group-hover:text-primary dark:group-hover:text-secondary transition-colors duration-300">
                     {service.title}
@@ -394,119 +414,121 @@ const Home = () => {
 
       {/* 4. UPCOMING PROJECTS SECTION */}
       <section className="py-24 bg-white dark:bg-dark-card transition-colors duration-500">
-        <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
-          <div className="space-y-4">
-            <span className="text-xs font-bold tracking-widest text-primary dark:text-secondary uppercase">Highly Anticipated</span>
-            <h2 className="text-4xl md:text-5xl font-bold font-serif text-slate-900 dark:text-white">Upcoming Projects</h2>
-          </div>
-          <Link
-            to="/projects"
-            className="px-6 py-3 rounded-full bg-slate-900 hover:bg-primary dark:bg-slate-800 dark:hover:bg-primary text-white font-medium text-xs tracking-wider uppercase transition-all duration-300 shadow-md hover:shadow-primary/20 cursor-pointer"
-          >
-            Explore All Listings
-          </Link>
-        </div>
-
-        <div className="max-w-7xl mx-auto px-6 relative">
-          {loading ? (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {Array(3)
-                .fill(0)
-                .map((_, idx) => <ProjectCardSkeleton key={idx} />)}
-            </div>
-          ) : upcomingProjects.length > 0 ? (
-            <Swiper
-              modules={[Autoplay, Pagination]}
-              spaceBetween={30}
-              slidesPerView={1}
-              breakpoints={{
-                640: { slidesPerView: 2 },
-                1024: { slidesPerView: 3 },
-              }}
-              autoplay={{ delay: 5000, disableOnInteraction: false }}
-              pagination={{ clickable: true }}
-              className="pb-16 upcoming-projects-swiper"
-            >
-              {upcomingProjects.map((project) => (
-                <SwiperSlide key={project._id} className="py-4">
-                  <ProjectCard project={project} />
-                </SwiperSlide>
-              ))}
-            </Swiper>
-          ) : (
-            <div className="py-12 text-center text-slate-400">
-              No upcoming projects found. Run backend seeder or connection.
-            </div>
-          )}
-        </div>
+        <PortfolioSection />
       </section>
 
       {/* 5. COMPLETED PROJECTS SECTION (Featured Azure Palm Villa) */}
       {completedProject && (
-        <section className="py-24 bg-lavender-bg/30 dark:bg-dark-bg/80 border-t border-b border-slate-100 dark:border-slate-900 transition-colors duration-500">
-          <div className="max-w-7xl mx-auto px-6">
-            <div className="mb-16 space-y-4">
-              <span className="text-xs font-bold tracking-widest text-primary dark:text-secondary uppercase">Signature Landmark</span>
-              <h2 className="text-4xl md:text-5xl font-bold font-serif text-slate-900 dark:text-white">Featured Completed Project</h2>
-            </div>
+  <section className="py-24 bg-[#f7f4ff] dark:bg-dark-bg border-t border-b border-slate-100 dark:border-slate-900 transition-colors duration-500">
+    <div className="max-w-7xl mx-auto px-6">
+      
+      {/* Header */}
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6 mb-12">
+        <div>
+          <p className="text-sm font-medium text-slate-500 mb-2">
+            Our Works
+          </p>
 
-            {/* Asymmetric layout */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-              {/* Image Showcase */}
-              <div className="lg:col-span-7 relative">
-                <div className="aspect-[16/10] rounded-[36px] overflow-hidden shadow-2xl border border-white dark:border-slate-800">
-                  <img
-                    src={completedProject.images[0]}
-                    alt={completedProject.name}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                {/* Floating specifications panel */}
-                <div className="absolute bottom-[-30px] right-6 p-6 rounded-3xl glass-panel shadow-2xl border flex gap-6 max-w-sm hidden sm:flex">
-                  <div>
-                    <div className="text-2xl font-bold font-serif text-primary dark:text-secondary">{completedProject.features.size}</div>
-                    <div className="text-[10px] uppercase font-bold tracking-wider text-slate-400">Total Area</div>
-                  </div>
-                  <div className="border-l border-slate-300 dark:border-slate-700/60 pl-6">
-                    <div className="text-2xl font-bold font-serif text-primary dark:text-secondary">{completedProject.features.bedrooms} BHK</div>
-                    <div className="text-[10px] uppercase font-bold tracking-wider text-slate-400">Configuration</div>
-                  </div>
-                </div>
-              </div>
+          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white">
+            Completed Projects
+          </h2>
+        </div>
 
-              {/* Text Description */}
-              <div className="lg:col-span-5 space-y-6">
-                <div className="flex gap-2">
-                  <span className="px-3.5 py-1 rounded-full text-[10px] font-bold tracking-wider bg-emerald-500/10 text-emerald-500 uppercase border border-emerald-500/25">
-                    Completed
-                  </span>
-                  <span className="px-3.5 py-1 rounded-full text-[10px] font-bold tracking-wider glass-panel text-slate-700 dark:text-slate-300 uppercase">
-                    {completedProject.type}
-                  </span>
-                </div>
-                <h3 className="text-3xl md:text-4xl font-serif font-bold text-slate-900 dark:text-white">
-                  {completedProject.name}
-                </h3>
-                <p className="text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider flex items-center gap-1.5">
-                  📍 {completedProject.location}
-                </p>
-                <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
-                  {completedProject.longDescription || completedProject.description}
-                </p>
-                <div className="pt-2">
-                  <Link
-                    to={`/projects/${completedProject._id}`}
-                    className="px-6 py-3 rounded-full bg-primary hover:bg-primary-dark text-white font-medium text-sm tracking-wide shadow-md hover:shadow-primary/20 flex items-center justify-center gap-2 w-fit cursor-pointer"
-                  >
-                    <span>View Architectural Gallery</span>
-                    <FiArrowRight />
-                  </Link>
-                </div>
-              </div>
-            </div>
+        <Link
+          to="/projects"
+          className="px-6 py-3 rounded-full border border-primary text-primary hover:bg-primary hover:text-white transition-all duration-300 font-medium flex items-center gap-2 w-fit"
+        >
+          Explore All Projects
+          <FiArrowRight />
+        </Link>
+      </div>
+
+      {/* Tabs */}
+      <div className="flex flex-wrap items-center gap-3 mb-10">
+        {["All Projects", "Residential", "Commercial", "Interior", "Villas"].map(
+          (tab, i) => (
+            <button
+              key={i}
+              className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-300
+                ${
+                  i === 0
+                    ? "bg-gradient-to-r from-primary to-violet-400 text-white shadow-lg"
+                    : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-primary hover:text-white"
+                }`}
+            >
+              {tab}
+            </button>
+          )
+        )}
+      </div>
+
+      {/* Grid Layout */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        
+        {/* Large Main Card */}
+        <div className="lg:col-span-7 relative group overflow-hidden rounded-[28px] h-[520px]">
+          <img
+            src={completedProject.images[0]}
+            alt={completedProject.name}
+            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+
+          {/* Overlay */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+
+          {/* Content */}
+          <div className="absolute bottom-0 left-0 p-8 text-white">
+            <p className="uppercase text-xs tracking-[3px] text-slate-200 mb-2">
+              Villa
+            </p>
+
+            <h3 className="text-3xl md:text-4xl font-bold mb-2">
+              {completedProject.name}
+            </h3>
+
+            <p className="text-sm text-slate-200">
+              {completedProject.features.size}
+            </p>
           </div>
-        </section>
-      )}
+        </div>
+
+        {/* Right Small Cards */}
+        <div className="lg:col-span-5 grid grid-cols-2 gap-5">
+          {completedProject.images.slice(1, 5).map((img, index) => (
+            <div
+              key={index}
+              className="relative group overflow-hidden rounded-[22px] h-[250px]"
+            >
+              <img
+                src={img}
+                alt="project"
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+              />
+
+              {/* Overlay */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+
+              {/* Content */}
+              <div className="absolute bottom-0 left-0 p-4 text-white">
+                <p className="uppercase text-[10px] tracking-[2px] text-slate-200">
+                  Villa
+                </p>
+
+                <h4 className="text-lg font-semibold leading-tight">
+                  {completedProject.name}
+                </h4>
+
+                <p className="text-xs text-slate-300">
+                  {completedProject.features.size}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+)}
 
       {/* 6. TRUST STATISTICS SECTION */}
       <section className="py-20 bg-slate-950 text-white relative overflow-hidden">
@@ -608,7 +630,7 @@ const Home = () => {
           <div className="pt-4 flex flex-wrap justify-center gap-4">
             <Link
               to="/contact"
-              className="px-8 py-4 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold tracking-wide shadow-lg hover:shadow-primary/25 transition-all duration-300 hover:-translate-y-1 cursor-pointer"
+              className="px-8 py-4 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold tracking-wide shadow-lg hover:shadow-indigo-600/25 transition-all duration-300 hover:-translate-y-1 cursor-pointer"
             >
               Start Your Dream Project Today
             </Link>

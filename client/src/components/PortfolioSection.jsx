@@ -12,7 +12,7 @@ import 'swiper/css/pagination';
 const PortfolioSection = () => {
   const [activeTab, setActiveTab] = useState('All');
   const [selectedProject, setSelectedProject] = useState(null);
-  
+
 
   const categories = ['All', 'Villas', 'Commercial', 'Interiors', 'Smart Homes', 'Architecture'];
 
@@ -117,8 +117,8 @@ const PortfolioSection = () => {
   ];
 
   // Filter projects by selected tab category
-  const filteredProjects = activeTab === 'All' 
-    ? projects 
+  const filteredProjects = activeTab === 'All'
+    ? projects
     : projects.filter(p => p.category.toLowerCase() === activeTab.toLowerCase());
 
   // Find the featured project (Azure Palm Villa) for highlighted asymmetric formatting
@@ -128,13 +128,13 @@ const PortfolioSection = () => {
 
   return (
     <section className="relative py-24 bg-gradient-to-b from-[#F5F0FF] via-white to-[#F5F0FF] dark:from-[#0D0814] dark:via-[#130B21] dark:to-[#0D0814] transition-colors duration-500 overflow-hidden">
-      
+
       {/* Visual background gradient blobs */}
       <div className="absolute top-1/4 left-[-15%] w-[450px] h-[450px] rounded-full bg-[#7C4DFF]/10 dark:bg-[#7C4DFF]/5 blur-[120px] pointer-events-none animate-pulse-slow"></div>
       <div className="absolute bottom-1/4 right-[-15%] w-[450px] h-[450px] rounded-full bg-[#B388FF]/15 dark:bg-[#B388FF]/5 blur-[120px] pointer-events-none animate-pulse-slow" style={{ animationDelay: '2s' }}></div>
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
-        
+
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
           <motion.span
@@ -143,16 +143,16 @@ const PortfolioSection = () => {
             viewport={{ once: true }}
             className="px-4 py-1.5 rounded-full text-xs font-bold tracking-widest bg-[#7C4DFF]/10 text-[#7C4DFF] dark:bg-[#7C4DFF]/20 dark:text-[#B388FF] uppercase border border-[#7C4DFF]/10"
           >
-            Our Portfolio
+            Projects
           </motion.span>
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-4xl md:text-5xl font-serif font-bold text-slate-900 dark:text-white leading-tight"
+            className="text-4xl p-5 md:text-5xl font-serif font-bold text-slate-900 dark:text-white leading-tight"
           >
-            Crafted Spaces That <span className="text-gradient">Inspire</span>
+            Iconic <span className="text-gradient">Upcoming Projects</span>
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -175,11 +175,10 @@ const PortfolioSection = () => {
                 <button
                   key={cat}
                   onClick={() => setActiveTab(cat)}
-                  className={`relative px-6 py-2.5 rounded-xl text-xs font-bold tracking-wide transition-all duration-300 whitespace-nowrap cursor-pointer ${
-                    isActive 
-                      ? 'text-white' 
-                      : 'text-slate-600 dark:text-slate-300 hover:text-[#7C4DFF] dark:hover:text-[#B388FF]'
-                  }`}
+                  className={`relative px-6 py-2.5 rounded-xl text-xs font-bold tracking-wide transition-all duration-300 whitespace-nowrap cursor-pointer ${isActive
+                    ? 'text-white'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-[#7C4DFF] dark:hover:text-[#B388FF]'
+                    }`}
                 >
                   <span className="relative z-10">{cat}</span>
                   {isActive && (
@@ -197,79 +196,12 @@ const PortfolioSection = () => {
 
         {/* Asymmetric Portfolio Grid Layout */}
         <div className="space-y-8">
-          
+
           {/* A. Featured Centerpiece Card (Azure Palm Villa) - Only shown on "All" or "Villas" filter tab */}
-          {(activeTab === 'All' || activeTab === 'Villas') && featuredProject && (
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="group glass-card rounded-[40px] overflow-hidden border border-slate-200/50 dark:border-slate-800/40 shadow-2xl p-6 md:p-8 flex flex-col lg:flex-row gap-8 items-center"
-            >
-              {/* Featured Image */}
-              <div className="w-full lg:w-[58%] aspect-[16/10] rounded-3xl overflow-hidden relative shadow-lg">
-                <img
-                  src={featuredProject.image}
-                  alt={featuredProject.title}
-                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"></div>
-                <div className="absolute top-4 left-4">
-                  <span className="px-4 py-1.5 rounded-full text-[10px] font-bold tracking-widest bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-300 uppercase border border-emerald-500/20 shadow-sm backdrop-blur-md">
-                    Featured Masterpiece
-                  </span>
-                </div>
-              </div>
-
-              {/* Featured Content Details */}
-              <div className="w-full lg:w-[42%] space-y-6">
-                <div className="space-y-3">
-                  <span className="text-[10px] font-bold tracking-widest text-[#7C4DFF] dark:text-[#B388FF] uppercase">
-                    {featuredProject.category} ✦ {featuredProject.specs.size}
-                  </span>
-                  <h3 className="text-3xl md:text-4xl font-serif font-bold text-slate-900 dark:text-white group-hover:text-[#7C4DFF] dark:group-hover:text-[#B388FF] transition-colors duration-300">
-                    {featuredProject.title}
-                  </h3>
-                  <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 font-semibold tracking-wide">
-                    <FiMapPin className="text-[#7C4DFF] dark:text-[#B388FF]" />
-                    <span>{featuredProject.location}</span>
-                  </div>
-                </div>
-
-                <p className="text-slate-650 dark:text-slate-350 text-sm leading-relaxed">
-                  {featuredProject.desc} {featuredProject.details}
-                </p>
-
-                {/* Specs */}
-                <div className="grid grid-cols-3 gap-2 py-4 border-y border-slate-100 dark:border-slate-800/40 text-[11px] text-slate-500 dark:text-slate-400">
-                  <div className="flex flex-col items-center gap-1.5">
-                    <FiMaximize size={16} className="text-slate-400" />
-                    <span className="font-bold text-slate-800 dark:text-slate-200">{featuredProject.specs.size}</span>
-                  </div>
-                  <div className="flex flex-col items-center gap-1.5 border-x border-slate-100 dark:border-slate-800/40">
-                    <IoBedOutline size={18} className="text-slate-400" />
-                    <span className="font-bold text-slate-800 dark:text-slate-200">{featuredProject.specs.beds} Beds</span>
-                  </div>
-                  <div className="flex flex-col items-center gap-1.5">
-                    <IoWaterOutline size={18} className="text-slate-400" />
-                    <span className="font-bold text-slate-800 dark:text-slate-200">{featuredProject.specs.baths} Baths</span>
-                  </div>
-                </div>
-
-                <button
-                  onClick={() => setSelectedProject(featuredProject)}
-                  className="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#7C4DFF] to-[#9E7CFF] hover:from-[#651FFF] hover:to-[#7C4DFF] text-white font-bold text-xs uppercase tracking-wider shadow-lg hover:shadow-[#7C4DFF]/20 transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer group-hover:translate-x-1"
-                >
-                  <span>Explore Masterpiece Details</span>
-                  <FiArrowRight size={14} />
-                </button>
-              </div>
-            </motion.div>
-          )}
+          {(activeTab === 'All' || activeTab === 'Villas')}
 
           {/* B. Secondary Grid Items */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          < div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             <AnimatePresence mode="popLayout">
               {regularProjects.map((project, idx) => (
                 <motion.div
@@ -289,7 +221,7 @@ const PortfolioSection = () => {
                       alt={project.title}
                       className="w-full h-full object-cover transition-transform duration-750 ease-out group-hover:scale-108"
                     />
-                    
+
                     {/* Dark/Gradient mask */}
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent opacity-70"></div>
                     <div className="absolute inset-0 bg-[#7C4DFF]/10 mix-blend-color opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
@@ -434,7 +366,7 @@ const PortfolioSection = () => {
         )}
       </AnimatePresence>
 
-    </section>
+    </section >
   );
 };
 
